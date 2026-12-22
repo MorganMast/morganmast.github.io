@@ -16,13 +16,39 @@
     }
     h1 { margin: 0 0 0.5rem; font-size: 2.5rem; }
     p { margin: 0; }
+    #clip {
+      display: block;
+      margin: 0 auto 1.5rem;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+    #clip video {
+      display: block;
+      width: min(480px, 90vw);
+      height: auto;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+    }
   </style>
 </head>
 <body>
   <main>
+    <button id="clip" type="button" aria-label="Play or pause video with sound">
+      <video src="oot.mp4" poster="oot-poster.jpg" preload="metadata" playsinline></video>
+    </button>
     <h3>hello and welcome to morganmast.com :)</h3>
     <p><a href="https://github.com/MorganMast">GitHub</a></p>
     <p><a href="https://www.linkedin.com/in/morganmast/">LinkedIn</a></p>
   </main>
+  <script>
+    const clip = document.getElementById("clip");
+    const video = clip.querySelector("video");
+    clip.addEventListener("click", () => {
+      if (video.paused) video.play();
+      else video.pause();
+    });
+  </script>
 </body>
 </html>
